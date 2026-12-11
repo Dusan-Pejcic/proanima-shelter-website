@@ -1,0 +1,37 @@
+{
+ "_comment": "PLACEHOLDER. Maps to Contentful TeamMember / WP `team_member` CPT.",
+ "members": [
+  {
+   "id": 1,
+   "name": {
+    "en": "Team Member Name 1",
+    "sr": "Ime člana tima 1"
+   },
+   "roleKey": "team.role_director"
+  },
+  {
+   "id": 2,
+   "name": {
+    "en": "Team Member Name 2",
+    "sr": "Ime člana tima 2"
+   },
+   "roleKey": "team.role_vet"
+  },
+  {
+   "id": 3,
+   "name": {
+    "en": "Team Member Name 3",
+    "sr": "Ime člana tima 3"
+   },
+   "roleKey": "team.role_coordinator"
+  },
+  {
+   "id": 4,
+   "name": {
+    "en": "Team Member Name 4",
+    "sr": "Ime člana tima 4"
+   },
+   "roleKey": "team.role_caretaker"
+  }
+ ]
+}

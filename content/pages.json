@@ -1,0 +1,48 @@
+{
+  "_comment": "Structure of repeating blocks on the standard pages. Only i18n KEYS live here; all visible text is in i18n/*.json, body copy is placeholder lorem. In WordPress these become ACF repeaters / block patterns; in Contentful, a Page content type with referenced entries.",
+  "adoptionSteps": [
+    { "titleKey": "adopt.step.browse.title", "icon": "search" },
+    { "titleKey": "adopt.step.contact.title", "icon": "mail" },
+    { "titleKey": "adopt.step.meet.title", "icon": "paw" },
+    { "titleKey": "adopt.step.paperwork.title", "icon": "document" },
+    { "titleKey": "adopt.step.welcome.title", "icon": "home" }
+  ],
+  "adoptionRequirements": [
+    { "textKey": "adopt.requirement.1" },
+    { "textKey": "adopt.requirement.2" },
+    { "textKey": "adopt.requirement.3" },
+    { "textKey": "adopt.requirement.4" }
+  ],
+  "volunteerRoles": [
+    { "titleKey": "volunteer.role.walker", "icon": "paw" },
+    { "titleKey": "volunteer.role.socializer", "icon": "heart" },
+    { "titleKey": "volunteer.role.events", "icon": "calendar" },
+    { "titleKey": "volunteer.role.transport", "icon": "car" },
+    { "titleKey": "volunteer.role.admin", "icon": "document" },
+    { "titleKey": "volunteer.role.foster", "icon": "home" }
+  ],
+  "volunteerSteps": [
+    { "titleKey": "volunteer.step.apply.title", "icon": "mail" },
+    { "titleKey": "volunteer.step.meet.title", "icon": "users" },
+    { "titleKey": "volunteer.step.start.title", "icon": "paw" }
+  ],
+  "giveWays": [
+    { "id": "once", "titleKey": "donate.way.once.title", "textKey": "donate.way.once.text", "icon": "heart" },
+    { "id": "monthly", "titleKey": "donate.way.monthly.title", "textKey": "donate.way.monthly.text", "icon": "calendar" },
+    { "id": "sponsor", "titleKey": "donate.way.sponsor.title", "textKey": "donate.way.sponsor.text", "icon": "paw" },
+    { "id": "inkind", "titleKey": "donate.way.inkind.title", "textKey": "donate.way.inkind.text", "icon": "gift" },
+    { "id": "company", "titleKey": "donate.way.company.title", "textKey": "donate.way.company.text", "icon": "building" }
+  ],
+  "fundUse": [
+    { "labelKey": "donate.use.care" },
+    { "labelKey": "donate.use.medical" },
+    { "labelKey": "donate.use.adoption" },
+    { "labelKey": "donate.use.admin" }
+  ],
+  "values": [
+    { "titleKey": "about.value.care.title", "icon": "heart" },
+    { "titleKey": "about.value.respect.title", "icon": "shield" },
+    { "titleKey": "about.value.openness.title", "icon": "users" }
+  ],
+  "partners": [1, 2, 3, 4]
+}

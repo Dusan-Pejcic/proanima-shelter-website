@@ -1,0 +1,35 @@
+{
+ "_comment": "Question text lives in i18n (faq.*.question); answers are placeholder lorem ipsum. Maps to Contentful FAQItem / a WP `faq` CPT or ACF repeater.",
+ "items": [
+  {
+   "id": "apartment",
+   "questionKey": "faq.apartment.question",
+   "order": 1
+  },
+  {
+   "id": "other_pets",
+   "questionKey": "faq.other_pets.question",
+   "order": 2
+  },
+  {
+   "id": "cost",
+   "questionKey": "faq.cost.question",
+   "order": 3
+  },
+  {
+   "id": "visit",
+   "questionKey": "faq.visit.question",
+   "order": 4
+  },
+  {
+   "id": "return",
+   "questionKey": "faq.return.question",
+   "order": 5
+  },
+  {
+   "id": "children",
+   "questionKey": "faq.children.question",
+   "order": 6
+  }
+ ]
+}

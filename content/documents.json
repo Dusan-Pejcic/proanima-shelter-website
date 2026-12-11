@@ -1,0 +1,25 @@
+{
+ "_comment": "PLACEHOLDER transparency documents. No real files exist; rendered as non-link list items. Real version: media-library PDFs / Contentful assets.",
+ "documents": [
+  {
+   "id": "annual_report",
+   "titleKey": "docs.annual_report",
+   "year": "20XX"
+  },
+  {
+   "id": "financial_statement",
+   "titleKey": "docs.financial_statement",
+   "year": "20XX"
+  },
+  {
+   "id": "statute",
+   "titleKey": "docs.statute",
+   "year": "20XX"
+  },
+  {
+   "id": "audit",
+   "titleKey": "docs.audit",
+   "year": "20XX"
+  }
+ ]
+}

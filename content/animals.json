@@ -1,0 +1,374 @@
+{
+ "_comment": "PLACEHOLDER SAMPLE DATA. Fields mirror the planned `animal` custom post type / Contentful Animal content type. Localized fields are objects keyed by language code. imageSeed picks a cat id from config/images.json (and gallery uses seed, seed+1, seed+2); for dogs it is only a cache-buster.",
+ "animals": [
+  {
+   "id": 1,
+   "ref": "PA-0001",
+   "slug": {
+    "en": "animal-name-1",
+    "sr": "ime-zivotinje-1"
+   },
+   "name": {
+    "en": "Animal Name 1",
+    "sr": "Ime životinje 1"
+   },
+   "species": "dog",
+   "sex": "female",
+   "ageGroup": "young",
+   "size": "medium",
+   "ageMonths": 20,
+   "adoptionStatus": "available",
+   "temperament": [
+    "playful",
+    "friendly",
+    "energetic"
+   ],
+   "health": [
+    "vaccinated",
+    "neutered",
+    "microchipped",
+    "dewormed"
+   ],
+   "imageSeed": 11,
+   "featured": true,
+   "arrivalDate": "2026-01-10"
+  },
+  {
+   "id": 2,
+   "ref": "PA-0002",
+   "slug": {
+    "en": "animal-name-2",
+    "sr": "ime-zivotinje-2"
+   },
+   "name": {
+    "en": "Animal Name 2",
+    "sr": "Ime životinje 2"
+   },
+   "species": "cat",
+   "sex": "male",
+   "ageGroup": "adult",
+   "size": "small",
+   "ageMonths": 42,
+   "adoptionStatus": "available",
+   "temperament": [
+    "calm",
+    "affectionate"
+   ],
+   "health": [
+    "vaccinated",
+    "neutered",
+    "microchipped"
+   ],
+   "imageSeed": 0,
+   "featured": true,
+   "arrivalDate": "2026-02-11"
+  },
+  {
+   "id": 3,
+   "ref": "PA-0003",
+   "slug": {
+    "en": "animal-name-3",
+    "sr": "ime-zivotinje-3"
+   },
+   "name": {
+    "en": "Animal Name 3",
+    "sr": "Ime životinje 3"
+   },
+   "species": "dog",
+   "sex": "male",
+   "ageGroup": "adult",
+   "size": "large",
+   "ageMonths": 60,
+   "adoptionStatus": "available",
+   "temperament": [
+    "calm",
+    "friendly",
+    "independent"
+   ],
+   "health": [
+    "vaccinated",
+    "microchipped",
+    "dewormed"
+   ],
+   "imageSeed": 12,
+   "featured": true,
+   "arrivalDate": "2026-03-12"
+  },
+  {
+   "id": 4,
+   "ref": "PA-0004",
+   "slug": {
+    "en": "animal-name-4",
+    "sr": "ime-zivotinje-4"
+   },
+   "name": {
+    "en": "Animal Name 4",
+    "sr": "Ime životinje 4"
+   },
+   "species": "cat",
+   "sex": "female",
+   "ageGroup": "baby",
+   "size": "small",
+   "ageMonths": 4,
+   "adoptionStatus": "available",
+   "temperament": [
+    "playful",
+    "energetic",
+    "friendly"
+   ],
+   "health": [
+    "vaccinated",
+    "dewormed"
+   ],
+   "imageSeed": 3,
+   "featured": true,
+   "arrivalDate": "2026-04-13"
+  },
+  {
+   "id": 5,
+   "ref": "PA-0005",
+   "slug": {
+    "en": "animal-name-5",
+    "sr": "ime-zivotinje-5"
+   },
+   "name": {
+    "en": "Animal Name 5",
+    "sr": "Ime životinje 5"
+   },
+   "species": "dog",
+   "sex": "female",
+   "ageGroup": "senior",
+   "size": "medium",
+   "ageMonths": 132,
+   "adoptionStatus": "available",
+   "temperament": [
+    "calm",
+    "affectionate",
+    "shy"
+   ],
+   "health": [
+    "vaccinated",
+    "neutered",
+    "microchipped",
+    "special_care"
+   ],
+   "imageSeed": 13,
+   "featured": false,
+   "arrivalDate": "2026-05-14"
+  },
+  {
+   "id": 6,
+   "ref": "PA-0006",
+   "slug": {
+    "en": "animal-name-6",
+    "sr": "ime-zivotinje-6"
+   },
+   "name": {
+    "en": "Animal Name 6",
+    "sr": "Ime životinje 6"
+   },
+   "species": "cat",
+   "sex": "male",
+   "ageGroup": "senior",
+   "size": "small",
+   "ageMonths": 120,
+   "adoptionStatus": "reserved",
+   "temperament": [
+    "calm",
+    "independent"
+   ],
+   "health": [
+    "vaccinated",
+    "neutered",
+    "microchipped",
+    "special_care"
+   ],
+   "imageSeed": 6,
+   "featured": false,
+   "arrivalDate": "2026-06-15"
+  },
+  {
+   "id": 7,
+   "ref": "PA-0007",
+   "slug": {
+    "en": "animal-name-7",
+    "sr": "ime-zivotinje-7"
+   },
+   "name": {
+    "en": "Animal Name 7",
+    "sr": "Ime životinje 7"
+   },
+   "species": "dog",
+   "sex": "male",
+   "ageGroup": "baby",
+   "size": "medium",
+   "ageMonths": 5,
+   "adoptionStatus": "available",
+   "temperament": [
+    "playful",
+    "energetic"
+   ],
+   "health": [
+    "vaccinated",
+    "dewormed"
+   ],
+   "imageSeed": 14,
+   "featured": false,
+   "arrivalDate": "2026-07-16"
+  },
+  {
+   "id": 8,
+   "ref": "PA-0008",
+   "slug": {
+    "en": "animal-name-8",
+    "sr": "ime-zivotinje-8"
+   },
+   "name": {
+    "en": "Animal Name 8",
+    "sr": "Ime životinje 8"
+   },
+   "species": "cat",
+   "sex": "female",
+   "ageGroup": "young",
+   "size": "medium",
+   "ageMonths": 15,
+   "adoptionStatus": "available",
+   "temperament": [
+    "shy",
+    "affectionate"
+   ],
+   "health": [
+    "vaccinated",
+    "neutered",
+    "microchipped"
+   ],
+   "imageSeed": 9,
+   "featured": false,
+   "arrivalDate": "2026-08-17"
+  },
+  {
+   "id": 9,
+   "ref": "PA-0009",
+   "slug": {
+    "en": "animal-name-9",
+    "sr": "ime-zivotinje-9"
+   },
+   "name": {
+    "en": "Animal Name 9",
+    "sr": "Ime životinje 9"
+   },
+   "species": "dog",
+   "sex": "female",
+   "ageGroup": "adult",
+   "size": "small",
+   "ageMonths": 36,
+   "adoptionStatus": "available",
+   "temperament": [
+    "friendly",
+    "affectionate",
+    "calm"
+   ],
+   "health": [
+    "vaccinated",
+    "neutered",
+    "microchipped",
+    "dewormed"
+   ],
+   "imageSeed": 15,
+   "featured": false,
+   "arrivalDate": "2026-09-18"
+  },
+  {
+   "id": 10,
+   "ref": "PA-0010",
+   "slug": {
+    "en": "animal-name-10",
+    "sr": "ime-zivotinje-10"
+   },
+   "name": {
+    "en": "Animal Name 10",
+    "sr": "Ime životinje 10"
+   },
+   "species": "cat",
+   "sex": "male",
+   "ageGroup": "adult",
+   "size": "medium",
+   "ageMonths": 54,
+   "adoptionStatus": "available",
+   "temperament": [
+    "independent",
+    "calm"
+   ],
+   "health": [
+    "vaccinated",
+    "neutered",
+    "dewormed"
+   ],
+   "imageSeed": 12,
+   "featured": false,
+   "arrivalDate": "2026-01-10"
+  },
+  {
+   "id": 11,
+   "ref": "PA-0011",
+   "slug": {
+    "en": "animal-name-11",
+    "sr": "ime-zivotinje-11"
+   },
+   "name": {
+    "en": "Animal Name 11",
+    "sr": "Ime životinje 11"
+   },
+   "species": "dog",
+   "sex": "male",
+   "ageGroup": "young",
+   "size": "large",
+   "ageMonths": 18,
+   "adoptionStatus": "available",
+   "temperament": [
+    "energetic",
+    "playful",
+    "friendly"
+   ],
+   "health": [
+    "vaccinated",
+    "microchipped"
+   ],
+   "imageSeed": 16,
+   "featured": false,
+   "arrivalDate": "2026-02-11"
+  },
+  {
+   "id": 12,
+   "ref": "PA-0012",
+   "slug": {
+    "en": "animal-name-12",
+    "sr": "ime-zivotinje-12"
+   },
+   "name": {
+    "en": "Animal Name 12",
+    "sr": "Ime životinje 12"
+   },
+   "species": "cat",
+   "sex": "female",
+   "ageGroup": "adult",
+   "size": "small",
+   "ageMonths": 30,
+   "adoptionStatus": "available",
+   "temperament": [
+    "affectionate",
+    "shy",
+    "calm"
+   ],
+   "health": [
+    "vaccinated",
+    "neutered",
+    "microchipped",
+    "dewormed"
+   ],
+   "imageSeed": 15,
+   "featured": false,
+   "arrivalDate": "2026-03-12"
+  }
+ ]
+}
