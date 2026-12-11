@@ -1,0 +1,39 @@
+{{!-- Not a WordPress template: static-hosting only. Language chooser + redirect for the site root. --}}
+<!doctype html>
+<html lang="{{ htmlLang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ defaultUrl }}">
+  {{#each languages as language}}
+  <link rel="alternate" hreflang="{{ language.hreflang }}" href="{{ language.url }}">
+  {{/each}}
+  <link rel="alternate" hreflang="x-default" href="{{ defaultUrl }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:image" content="{{ page.ogImage }}">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="theme-color" content="#1b5e60">
+  <link rel="icon" href="{{asset "assets/img/favicon.svg"}}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{asset "assets/img/apple-touch-icon.png"}}">
+  <link rel="stylesheet" href="{{asset "css/main.css"}}">
+  <noscript><meta http-equiv="refresh" content="1; url={{ defaultHref }}"></noscript>
+</head>
+<body class="page-root">
+  <main id="main" class="root">
+    <div class="root__card">
+      <h1 class="root__title">{{ site.name }}</h1>
+      <ul class="root__list">
+        {{#each languages as language}}
+        <li>
+          <a class="btn btn--primary btn--lg" href="{{ language.href }}" lang="{{ language.htmlLang }}" hreflang="{{ language.hreflang }}" data-lang-code="{{ language.code }}">{{ language.chooseText }}</a>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </main>
+  <script src="{{asset "js/redirect.js"}}" data-default-lang="{{ defaultLang }}"></script>
+</body>
+</html>

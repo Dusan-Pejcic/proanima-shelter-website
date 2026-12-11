@@ -1,0 +1,33 @@
+{{#if page.pagination}}
+<nav class="pagination" aria-label="{{t "pagination.label"}}">
+  <ul class="pagination__list">
+    <li class="pagination__item">
+      {{#if page.pagination.prev}}
+      <a class="pagination__link pagination__link--prev" href="{{ page.pagination.prev }}" rel="prev">
+        {{> icon name="arrow-left"}}<span>{{t "pagination.previous"}}</span>
+      </a>
+      {{else}}
+      <span class="pagination__link pagination__link--prev is-disabled" aria-disabled="true">
+        {{> icon name="arrow-left"}}<span>{{t "pagination.previous"}}</span>
+      </span>
+      {{/if}}
+    </li>
+    {{#each page.pagination.pages as item}}
+    <li class="pagination__item">
+      <a class="pagination__link pagination__link--number{{#if item.current}} is-current{{/if}}" href="{{ item.href }}" aria-label="{{t "pagination.page_n" n=item.n}}"{{#if item.current}} aria-current="page"{{/if}}>{{ item.n }}</a>
+    </li>
+    {{/each}}
+    <li class="pagination__item">
+      {{#if page.pagination.next}}
+      <a class="pagination__link pagination__link--next" href="{{ page.pagination.next }}" rel="next">
+        <span>{{t "pagination.next"}}</span>{{> icon name="arrow-right"}}
+      </a>
+      {{else}}
+      <span class="pagination__link pagination__link--next is-disabled" aria-disabled="true">
+        <span>{{t "pagination.next"}}</span>{{> icon name="arrow-right"}}
+      </span>
+      {{/if}}
+    </li>
+  </ul>
+</nav>
+{{/if}}

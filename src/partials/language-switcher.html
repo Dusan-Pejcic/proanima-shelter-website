@@ -1,0 +1,12 @@
+<nav class="lang-switcher" aria-label="{{t "lang.switcher_label"}}">
+  <ul class="lang-switcher__list">
+    {{#each languages as language}}
+    <li class="lang-switcher__item">
+      <a class="lang-switcher__link{{#if language.current}} is-current{{/if}}" href="{{ language.href }}" lang="{{ language.htmlLang }}" hreflang="{{ language.hreflang }}" data-lang-switch="{{ language.code }}"{{#if language.current}} aria-current="true"{{/if}}>
+        <span aria-hidden="true">{{ language.shortLabel }}</span>
+        <span class="visually-hidden">{{ language.label }}</span>
+      </a>
+    </li>
+    {{/each}}
+  </ul>
+</nav>

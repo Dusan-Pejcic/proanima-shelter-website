@@ -1,0 +1,13 @@
+<div class="accordion">
+  {{#each faq as item}}
+  <details class="accordion__item" name="faq">
+    <summary class="accordion__summary">
+      <span class="accordion__question">{{t item.questionKey}}</span>
+      {{> icon name="chevron-down"}}
+    </summary>
+    <div class="accordion__panel prose">
+      {{{lorem 1 offset=loop.index}}}
+    </div>
+  </details>
+  {{/each}}
+</div>

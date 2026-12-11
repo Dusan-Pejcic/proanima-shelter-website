@@ -1,0 +1,23 @@
+{{!-- WordPress: 404.php --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  <section class="section error-page" aria-labelledby="error-title">
+    <div class="container container--medium error-page__inner">
+      {{> breadcrumb}}
+      <p class="error-page__code" aria-hidden="true">404</p>
+      <h1 class="error-page__title" id="error-title">{{t "error404.title"}}</h1>
+      <p class="error-page__text">{{t "error404.text"}}</p>
+      <div class="error-page__actions">
+        <a class="btn btn--primary" href="{{url "front-page"}}">{{t "error404.home"}}</a>
+        <a class="btn btn--outline" href="{{url "animals"}}">{{t "cta.find_pet"}}</a>
+        <a class="btn btn--ghost" href="{{url "contact"}}">{{t "cta.contact"}}</a>
+      </div>
+      <figure class="error-page__media">
+        {{{img type="cat" preset="card" seed=26 altKey="alt.error_cat"}}}
+      </figure>
+    </div>
+  </section>
+
+</main>
+{{> footer}}

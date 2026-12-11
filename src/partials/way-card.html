@@ -1,0 +1,12 @@
+<article class="way-card">
+  <div class="way-card__media">
+    {{{img type=imageType preset="card" seed=imageSeed altKey=altKey}}}
+  </div>
+  <div class="way-card__body">
+    <h3 class="way-card__title">
+      <span class="way-card__icon">{{> icon name=iconName}}</span>
+      <a class="way-card__link" href="{{url wayRoute hash=wayHash}}">{{t titleKey}}</a>
+    </h3>
+    <p class="way-card__text">{{t textKey}}</p>
+  </div>
+</article>

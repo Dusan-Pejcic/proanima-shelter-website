@@ -1,0 +1,50 @@
+{{!-- WordPress: page-volunteer.php --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  {{> page-header titleKey="volunteer.title" leadKey="volunteer.lead"}}
+
+  <section class="section section--flush-top" aria-labelledby="roles-title">
+    <div class="container">
+      <h2 class="section__title" id="roles-title">{{t "volunteer.roles_title"}}</h2>
+      <p class="section__note section__note--top">{{t "volunteer.roles_note"}}</p>
+      <ul class="feature-grid">
+        {{#each volunteerRoles as role}}
+        <li class="feature-grid__item">
+          <article class="feature">
+            <span class="feature__icon">{{> icon name=role.icon}}</span>
+            <h3 class="feature__title">{{t role.titleKey}}</h3>
+            <p class="feature__text">{{loremText 1 offset=loop.index}}</p>
+          </article>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="start-title">
+    <div class="container two-col">
+      <div>
+        <h2 class="section__title" id="start-title">{{t "volunteer.start_title"}}</h2>
+        <ol class="steps steps--compact">
+          {{#each volunteerSteps as step}}
+          <li class="steps__item">
+            <span class="steps__number" aria-hidden="true">{{ loop.number }}</span>
+            <div class="steps__body">
+              <h3 class="steps__title">{{t step.titleKey}}</h3>
+              <p>{{loremText 1 offset=loop.number}}</p>
+            </div>
+          </li>
+          {{/each}}
+        </ol>
+      </div>
+      <figure class="two-col__media">
+        {{{img type="dog" preset="gallery" seed=8 altKey="alt.volunteer_dog"}}}
+      </figure>
+    </div>
+  </section>
+
+  {{> cta-banner variant="adopt" bannerId="cta-volunteer-title" titleKey="volunteer.cta.title" textKey="volunteer.cta.text" primaryClass="btn--accent" primaryRoute="contact" primaryKey="cta.contact" secondaryRoute="donate" secondaryKey="cta.donate"}}
+
+</main>
+{{> footer}}

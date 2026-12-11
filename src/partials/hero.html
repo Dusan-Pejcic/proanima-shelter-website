@@ -1,0 +1,32 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow">{{t "home.hero.eyebrow"}}</p>
+      <h1 class="hero__title" id="hero-title">{{t "home.hero.title"}}</h1>
+      <p class="hero__lead">{{t "home.hero.lead"}}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="{{url "animals"}}">
+          {{> icon name="paw"}}
+          <span>{{t "cta.find_pet"}}</span>
+        </a>
+        <a class="btn btn--accent btn--lg" href="{{url "donate"}}">
+          {{> icon name="heart"}}
+          <span>{{t "cta.donate"}}</span>
+        </a>
+      </div>
+      <ul class="hero__quicklinks">
+        <li><a class="link-arrow" href="{{url "animals"}}?species=dog">{{t "home.hero.dogs"}} {{> icon name="arrow-right"}}</a></li>
+        <li><a class="link-arrow" href="{{url "animals"}}?species=cat">{{t "home.hero.cats"}} {{> icon name="arrow-right"}}</a></li>
+      </ul>
+    </div>
+
+    <div class="hero__media">
+      <figure class="hero__figure hero__figure--main">
+        {{{img type="cat" preset="hero" seed=21 altKey="alt.hero_cat" loading="eager" fetchpriority="high"}}}
+      </figure>
+      <figure class="hero__figure hero__figure--accent">
+        {{{img type="dog" preset="card" seed=2 altKey="alt.hero_dog" loading="eager"}}}
+      </figure>
+    </div>
+  </div>
+</section>

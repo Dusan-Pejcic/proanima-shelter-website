@@ -1,0 +1,52 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="site-logo site-logo--footer" href="{{url "front-page"}}">
+        {{{logo placement="footer"}}}
+      </a>
+      <p class="site-footer__tagline">{{t "footer.tagline"}}</p>
+    </div>
+
+    <nav class="site-footer__col" aria-labelledby="footer-explore-title">
+      <h2 class="site-footer__title" id="footer-explore-title">{{t "footer.explore"}}</h2>
+      <ul class="site-footer__list">
+        {{#each nav.footerExplore as item}}
+        <li><a class="site-footer__link" href="{{ item.href }}">{{ item.label }}</a></li>
+        {{/each}}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-labelledby="footer-help-title">
+      <h2 class="site-footer__title" id="footer-help-title">{{t "footer.help"}}</h2>
+      <ul class="site-footer__list">
+        {{#each nav.footerHelp as item}}
+        <li><a class="site-footer__link" href="{{ item.href }}">{{ item.label }}</a></li>
+        {{/each}}
+      </ul>
+    </nav>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">{{t "footer.contact"}}</h2>
+      <address class="site-footer__address">
+        {{#each org.addressLines as line}}<span>{{ line }}</span>{{/each}}
+        <a class="site-footer__link" href="tel:{{ org.phoneHref }}">{{ org.phone }}</a>
+        <a class="site-footer__link" href="mailto:{{ org.email }}">{{ org.email }}</a>
+      </address>
+      <p class="site-footer__note">{{t "footer.placeholder_contact"}}</p>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <p>{{t "footer.copyright" year=year name=site.name}}</p>
+      {{> language-switcher}}
+    </div>
+  </div>
+</footer>
+
+<script src="{{asset "js/menu.js"}}" defer></script>
+<script src="{{asset "js/filters.js"}}" defer></script>
+<script src="{{asset "js/image-fallback.js"}}" defer></script>
+<script src="{{asset "js/language.js"}}" defer></script>
+</body>
+</html>

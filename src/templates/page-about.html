@@ -1,0 +1,86 @@
+{{!-- WordPress: page-about.php --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  {{> page-header titleKey="about.title" leadKey="about.lead"}}
+
+  <section class="section section--flush-top" aria-labelledby="mission-title">
+    <div class="container two-col">
+      <div class="prose">
+        <h2 id="mission-title">{{t "about.mission_title"}}</h2>
+        {{{lorem 1}}}
+        <h2>{{t "about.story_title"}}</h2>
+        {{{lorem 2 offset=3}}}
+      </div>
+      <figure class="two-col__media">
+        {{{img type="cat" preset="gallery" seed=25 altKey="alt.about_cat"}}}
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="values-title">
+    <div class="container">
+      <h2 class="section__title" id="values-title">{{t "about.values_title"}}</h2>
+      <ul class="feature-grid feature-grid--3">
+        {{#each values as value}}
+        <li class="feature-grid__item">
+          <article class="feature">
+            <span class="feature__icon">{{> icon name=value.icon}}</span>
+            <h3 class="feature__title">{{t value.titleKey}}</h3>
+            <p class="feature__text">{{loremText 2 offset=loop.index}}</p>
+          </article>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="container">
+      <h2 class="section__title" id="team-title">{{t "about.team_title"}}</h2>
+      <ul class="card-grid card-grid--4">
+        {{#each team as member}}
+        <li class="card-grid__item">
+          <article class="team-card">
+            <div class="team-card__media">{{{img type="team" altKey="alt.team_photo" name=member.name}}}</div>
+            <h3 class="team-card__name">{{ member.name }}</h3>
+            <p class="team-card__role">{{t member.roleKey}}</p>
+            <p class="team-card__bio">{{loremText 1 offset=loop.index}}</p>
+          </article>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="transparency" aria-labelledby="transparency-title">
+    <div class="container">
+      <h2 class="section__title" id="transparency-title">{{t "about.transparency_title"}}</h2>
+      <p class="section__lead">{{t "about.transparency_lead"}}</p>
+      <ul class="doc-list">
+        {{#each documents as doc}}
+        <li class="doc-list__item">
+          <span class="doc-list__icon">{{> icon name="document"}}</span>
+          <span class="doc-list__title">{{t doc.titleKey}} · {{ doc.year }}</span>
+          <span class="badge badge--placeholder">{{t "about.document_placeholder"}}</span>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="partners-title">
+    <div class="container">
+      <h2 class="section__title" id="partners-title">{{t "about.partners_title"}}</h2>
+      <ul class="partner-grid">
+        {{#each partners as partner}}
+        <li class="partner-grid__item">{{{img type="partner" altKey="alt.partner_logo" number=partner}}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  {{> cta-banner variant="adopt" bannerId="cta-about-title" titleKey="about.cta.title" textKey="about.cta.text" primaryClass="btn--accent" primaryRoute="volunteer" primaryKey="cta.volunteer" secondaryRoute="donate" secondaryKey="cta.donate"}}
+
+</main>
+{{> footer}}

@@ -1,0 +1,32 @@
+{{!-- WordPress: archive-animal.php (post type archive for `animal`) --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  {{> page-header titleKey="animals.title" leadKey="animals.lead"}}
+
+  <section class="section section--flush-top" aria-label="{{t "animals.list_label"}}">
+    <div class="container">
+      {{> filters}}
+
+      <ul class="card-grid card-grid--3" data-filter-list>
+        {{#each animals as animal}}
+        <li class="card-grid__item" data-filter-item data-species="{{ animal.species }}" data-age="{{ animal.age }}" data-size="{{ animal.size }}" data-sex="{{ animal.sex }}">
+          {{> animal-card}}
+        </li>
+        {{/each}}
+      </ul>
+
+      <div class="empty-state" data-filter-empty hidden>
+        <h2 class="empty-state__title">{{t "filters.empty_title"}}</h2>
+        <p class="empty-state__text">{{t "filters.empty_text"}}</p>
+        <button class="btn btn--primary" type="button" data-filter-reset>{{t "filters.reset"}}</button>
+      </div>
+
+      <p class="section__note">{{t "animals.placeholder_note"}}</p>
+    </div>
+  </section>
+
+  {{> cta-banner variant="adopt" bannerId="cta-adopt-title" titleKey="animals.cta.title" textKey="animals.cta.text" primaryClass="btn--accent" primaryRoute="adopt" primaryKey="cta.how_to_adopt" secondaryRoute="contact" secondaryKey="cta.contact"}}
+
+</main>
+{{> footer}}

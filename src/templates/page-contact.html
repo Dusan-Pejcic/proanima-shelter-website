@@ -1,0 +1,82 @@
+{{!-- WordPress: page-contact.php --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  {{> page-header titleKey="contact.title" leadKey="contact.lead"}}
+
+  <section class="section section--flush-top" aria-labelledby="details-title">
+    <div class="container two-col two-col--start">
+      <div class="contact-details">
+        <h2 class="section__title" id="details-title">{{t "contact.details_title"}}</h2>
+        <p class="notice notice--warning" role="note">{{t "contact.placeholder_note"}}</p>
+        <dl class="facts facts--card">
+          <div class="facts__row">
+            <dt>{{> icon name="pin"}}<span>{{t "contact.address"}}</span></dt>
+            <dd><address class="contact-details__address">{{#each org.addressLines as line}}<span>{{ line }}</span>{{/each}}</address></dd>
+          </div>
+          <div class="facts__row">
+            <dt>{{> icon name="phone"}}<span>{{t "contact.phone"}}</span></dt>
+            <dd><a href="tel:{{ org.phoneHref }}">{{ org.phone }}</a></dd>
+          </div>
+          <div class="facts__row">
+            <dt>{{> icon name="mail"}}<span>{{t "contact.email"}}</span></dt>
+            <dd><a href="mailto:{{ org.email }}">{{ org.email }}</a></dd>
+          </div>
+        </dl>
+
+        <h2 class="subsection__title" id="hours-title">{{t "contact.hours_title"}}</h2>
+        <table class="hours" aria-labelledby="hours-title">
+          <tbody>
+            {{#each hours as row}}
+            <tr><th scope="row">{{ row.days }}</th><td>{{ row.time }}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+        <p class="muted">{{t "contact.hours_note"}}</p>
+      </div>
+
+      <div class="contact-map">
+        <figure class="contact-map__figure">
+          {{{img type="map" altKey="alt.map"}}}
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="form-title">
+    <div class="container container--medium">
+      <h2 class="section__title" id="form-title">{{t "contact.form_title"}}</h2>
+      <p class="notice notice--info" role="note">{{t "contact.form_demo_notice"}}</p>
+
+      <form class="form" method="post" action="{{url "contact"}}" novalidate>
+        <div class="form__row">
+          <label class="form__label" for="contact-name">{{t "contact.form.name"}}</label>
+          <input class="form__control" type="text" id="contact-name" name="name" autocomplete="name">
+        </div>
+        <div class="form__row">
+          <label class="form__label" for="contact-email">{{t "contact.form.email"}}</label>
+          <input class="form__control" type="email" id="contact-email" name="email" autocomplete="email">
+        </div>
+        <div class="form__row">
+          <label class="form__label" for="contact-topic">{{t "contact.form.topic"}}</label>
+          <select class="form__control" id="contact-topic" name="topic">
+            <option value="adoption">{{t "contact.form.topic_adoption"}}</option>
+            <option value="volunteering">{{t "contact.form.topic_volunteering"}}</option>
+            <option value="donation">{{t "contact.form.topic_donation"}}</option>
+            <option value="other">{{t "contact.form.topic_other"}}</option>
+          </select>
+        </div>
+        <div class="form__row">
+          <label class="form__label" for="contact-message">{{t "contact.form.message"}}</label>
+          <textarea class="form__control form__control--textarea" id="contact-message" name="message" rows="6"></textarea>
+        </div>
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit" disabled aria-describedby="form-disabled-hint">{{t "contact.form.submit"}}</button>
+          <p class="form__hint" id="form-disabled-hint">{{t "contact.form.disabled_hint"}}</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+{{> footer}}

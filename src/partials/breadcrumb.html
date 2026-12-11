@@ -1,0 +1,15 @@
+{{#if page.breadcrumb}}
+<nav class="breadcrumb" aria-label="{{t "breadcrumb.label"}}">
+  <ol class="breadcrumb__list">
+    {{#each page.breadcrumb as crumb}}
+    <li class="breadcrumb__item">
+      {{#if crumb.href}}
+      <a class="breadcrumb__link" href="{{ crumb.href }}">{{ crumb.label }}</a>
+      {{else}}
+      <span class="breadcrumb__current" aria-current="page">{{ crumb.label }}</span>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ol>
+</nav>
+{{/if}}

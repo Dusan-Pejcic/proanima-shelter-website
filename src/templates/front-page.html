@@ -1,0 +1,104 @@
+{{!-- WordPress: front-page.php --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  {{> hero}}
+
+  <section class="section mission" aria-labelledby="mission-title">
+    <div class="container mission__inner">
+      <div class="mission__text">
+        <h2 class="section__title" id="mission-title">{{t "home.mission.title"}}</h2>
+        <p class="mission__statement">{{loremText 2}}</p>
+        <p class="mission__more">{{loremText 2 offset=3}}</p>
+        <a class="link-arrow" href="{{url "about"}}">{{t "home.mission.link"}} {{> icon name="arrow-right"}}</a>
+      </div>
+      <figure class="mission__media">
+        {{{img type="illustration" altKey="alt.illustration"}}}
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="featured-title">
+    <div class="container">
+      <header class="section__header">
+        <h2 class="section__title" id="featured-title">{{t "home.featured.title"}}</h2>
+        <a class="link-arrow" href="{{url "animals"}}">{{t "home.featured.all"}} {{> icon name="arrow-right"}}</a>
+      </header>
+      <ul class="card-grid card-grid--4">
+        {{#each featuredAnimals as animal}}
+        <li class="card-grid__item">{{> animal-card}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section impact" aria-labelledby="impact-title">
+    <div class="container">
+      <header class="section__header section__header--center">
+        <h2 class="section__title" id="impact-title">{{t "home.impact.title"}}</h2>
+        <p class="section__lead">{{t "home.impact.lead"}}</p>
+      </header>
+      <ul class="stat-grid">
+        <li>{{> stat-block statValue="XX" statLabelKey="stats.adopted"}}</li>
+        <li>{{> stat-block statValue="XX" statLabelKey="stats.in_care"}}</li>
+        <li>{{> stat-block statValue="XX" statLabelKey="stats.volunteers"}}</li>
+        <li>{{> stat-block statValue="XX" statLabelKey="stats.years"}}</li>
+      </ul>
+      <p class="section__note">{{t "home.impact.note"}}</p>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="help-title">
+    <div class="container">
+      <header class="section__header section__header--center">
+        <h2 class="section__title" id="help-title">{{t "home.help.title"}}</h2>
+        <p class="section__lead">{{t "home.help.lead"}}</p>
+      </header>
+      <ul class="card-grid card-grid--4">
+        <li class="card-grid__item">{{> way-card imageType="dog" imageSeed=4 iconName="paw" wayRoute="animals" altKey="alt.way.adopt" titleKey="home.help.adopt.title" textKey="home.help.adopt.text"}}</li>
+        <li class="card-grid__item">{{> way-card imageType="cat" imageSeed=22 iconName="heart" wayRoute="donate" altKey="alt.way.donate" titleKey="home.help.donate.title" textKey="home.help.donate.text"}}</li>
+        <li class="card-grid__item">{{> way-card imageType="dog" imageSeed=5 iconName="hand" wayRoute="volunteer" altKey="alt.way.volunteer" titleKey="home.help.volunteer.title" textKey="home.help.volunteer.text"}}</li>
+        <li class="card-grid__item">{{> way-card imageType="cat" imageSeed=23 iconName="gift" wayRoute="donate" wayHash="sponsor" altKey="alt.way.sponsor" titleKey="home.help.sponsor.title" textKey="home.help.sponsor.text"}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="news-title">
+    <div class="container">
+      <header class="section__header">
+        <h2 class="section__title" id="news-title">{{t "home.news.title"}}</h2>
+        <a class="link-arrow" href="{{url "news"}}">{{t "home.news.all"}} {{> icon name="arrow-right"}}</a>
+      </header>
+      <ul class="card-grid card-grid--3">
+        {{#each latestPosts as post}}
+        <li class="card-grid__item">{{> news-card}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint transparency" aria-labelledby="transparency-title">
+    <div class="container transparency__inner">
+      <div class="transparency__text">
+        <h2 class="section__title" id="transparency-title">{{t "home.transparency.title"}}</h2>
+        <p>{{t "home.transparency.text"}}</p>
+        <ul class="check-list">
+          <li>{{> icon name="check"}}<span>{{t "home.transparency.point1"}}</span></li>
+          <li>{{> icon name="check"}}<span>{{t "home.transparency.point2"}}</span></li>
+          <li>{{> icon name="check"}}<span>{{t "home.transparency.point3"}}</span></li>
+        </ul>
+        <div class="transparency__actions">
+          <a class="btn btn--primary" href="{{url "about" hash="transparency"}}">{{t "home.transparency.documents"}}</a>
+          <a class="btn btn--ghost" href="{{url "donate" hash="funds"}}">{{t "home.transparency.funds"}}</a>
+        </div>
+      </div>
+      <figure class="transparency__media">
+        {{{img type="chart" altKey="alt.chart"}}}
+      </figure>
+    </div>
+  </section>
+
+  {{> cta-banner variant="donate" bannerId="cta-donate-title" titleKey="home.cta.title" textKey="home.cta.text" primaryClass="btn--accent" primaryRoute="donate" primaryKey="cta.donate" secondaryRoute="volunteer" secondaryKey="cta.volunteer"}}
+
+</main>
+{{> footer}}

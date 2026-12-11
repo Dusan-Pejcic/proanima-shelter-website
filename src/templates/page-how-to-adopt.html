@@ -1,0 +1,51 @@
+{{!-- WordPress: page-how-to-adopt.php (or page.php + block pattern) --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  {{> page-header titleKey="adopt.title" leadKey="adopt.lead"}}
+
+  <section class="section section--flush-top" aria-labelledby="steps-title">
+    <div class="container">
+      <h2 class="section__title" id="steps-title">{{t "adopt.steps_title"}}</h2>
+      <ol class="steps">
+        {{#each adoptionSteps as step}}
+        <li class="steps__item">
+          <span class="steps__number" aria-hidden="true">{{ loop.number }}</span>
+          <div class="steps__body">
+            <h3 class="steps__title">{{t step.titleKey}}</h3>
+            <p>{{loremText 1 offset=loop.index}}</p>
+          </div>
+        </li>
+        {{/each}}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="requirements-title">
+    <div class="container two-col">
+      <div>
+        <h2 class="section__title" id="requirements-title">{{t "adopt.requirements_title"}}</h2>
+        <p>{{t "adopt.requirements_note"}}</p>
+        <ul class="check-list check-list--large">
+          {{#each adoptionRequirements as item}}
+          <li>{{> icon name="check"}}<span>{{t item.textKey}}</span></li>
+          {{/each}}
+        </ul>
+      </div>
+      <figure class="two-col__media">
+        {{{img type="dog" preset="gallery" seed=7 altKey="alt.adopt_dog"}}}
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container container--medium">
+      <h2 class="section__title" id="faq-title">{{t "adopt.faq_title"}}</h2>
+      {{> faq-accordion}}
+    </div>
+  </section>
+
+  {{> cta-banner variant="adopt" bannerId="cta-adopt-title" titleKey="adopt.cta.title" textKey="adopt.cta.text" primaryClass="btn--accent" primaryRoute="animals" primaryKey="cta.find_pet" secondaryRoute="contact" secondaryKey="cta.contact"}}
+
+</main>
+{{> footer}}

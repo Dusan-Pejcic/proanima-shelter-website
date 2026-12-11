@@ -1,0 +1,49 @@
+{{!-- WordPress: single.php (single post) --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  <article class="post">
+    <header class="post__header">
+      <div class="container container--narrow">
+        {{> breadcrumb}}
+        <p class="post__meta">
+          <span class="badge badge--category">{{ post.categoryLabel }}</span>
+          <time datetime="{{ post.dateIso }}">{{ post.date }}</time>
+          <span>{{t "news.by" author=post.author}}</span>
+        </p>
+        <h1 class="post__title">{{ post.title }}</h1>
+        <p class="post__lead">{{ post.excerpt }}</p>
+      </div>
+    </header>
+
+    <div class="container container--wide">
+      <figure class="post__figure">
+        {{{img type=post.imageSpecies preset="banner" seed=post.imageSeed altKey="alt.news_image" title=post.title loading="eager" fetchpriority="high"}}}
+      </figure>
+    </div>
+
+    <div class="container container--narrow post__body prose">
+      {{{lorem 2 offset=1}}}
+      <h2>{{t "news.placeholder_heading"}}</h2>
+      {{{lorem 2 offset=4}}}
+      <blockquote><p>{{loremText 1 offset=6}}</p></blockquote>
+      {{{lorem 1 offset=7}}}
+    </div>
+  </article>
+
+  <section class="section section--tint" aria-labelledby="more-news-title">
+    <div class="container">
+      <header class="section__header">
+        <h2 class="section__title" id="more-news-title">{{t "news.more"}}</h2>
+        <a class="link-arrow" href="{{url "news"}}">{{t "home.news.all"}} {{> icon name="arrow-right"}}</a>
+      </header>
+      <ul class="card-grid card-grid--3">
+        {{#each morePosts as post}}
+        <li class="card-grid__item">{{> news-card}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+</main>
+{{> footer}}

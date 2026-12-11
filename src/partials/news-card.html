@@ -1,0 +1,16 @@
+<article class="news-card">
+  <div class="news-card__media">
+    {{{img type=post.imageSpecies preset="card" seed=post.imageSeed altKey="alt.news_image" title=post.title}}}
+  </div>
+  <div class="news-card__body">
+    <p class="news-card__meta">
+      <span class="badge badge--category">{{ post.categoryLabel }}</span>
+      <time datetime="{{ post.dateIso }}">{{ post.date }}</time>
+    </p>
+    <h3 class="news-card__title">
+      <a class="news-card__link" href="{{url "post" slug=post.slug}}">{{ post.title }}</a>
+    </h3>
+    <p class="news-card__excerpt">{{ post.excerpt }}</p>
+    <p class="news-card__more" aria-hidden="true">{{t "news.read_more"}} {{> icon name="arrow-right"}}</p>
+  </div>
+</article>

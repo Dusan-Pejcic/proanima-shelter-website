@@ -1,0 +1,73 @@
+{{!-- WordPress: page-donate.php --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  {{> page-header titleKey="donate.title" leadKey="donate.lead"}}
+
+  <section class="section section--flush-top" aria-labelledby="ways-title">
+    <div class="container">
+      <h2 class="section__title" id="ways-title">{{t "donate.ways_title"}}</h2>
+      <ul class="feature-grid">
+        {{#each giveWays as way}}
+        <li class="feature-grid__item" id="{{ way.id }}">
+          <article class="feature">
+            <span class="feature__icon">{{> icon name=way.icon}}</span>
+            <h3 class="feature__title">{{t way.titleKey}}</h3>
+            <p class="feature__text">{{t way.textKey}}</p>
+          </article>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="bank-title">
+    <div class="container two-col">
+      <div>
+        <h2 class="section__title" id="bank-title">{{t "donate.bank_title"}}</h2>
+        <p class="notice notice--warning" role="note">{{t "donate.bank_note"}}</p>
+        <dl class="facts facts--card">
+          <div class="facts__row"><dt>{{t "donate.bank.account_name"}}</dt><dd>{{ org.bank.accountName }}</dd></div>
+          <div class="facts__row"><dt>{{t "donate.bank.account_number"}}</dt><dd>{{ org.bank.accountNumber }}</dd></div>
+          <div class="facts__row"><dt>{{t "donate.bank.iban"}}</dt><dd>{{ org.bank.iban }}</dd></div>
+          <div class="facts__row"><dt>{{t "donate.bank.swift"}}</dt><dd>{{ org.bank.swift }}</dd></div>
+          <div class="facts__row"><dt>{{t "donate.bank.reference"}}</dt><dd>{{ org.bank.reference }}</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3 class="subsection__title">{{t "donate.amounts_title"}}</h3>
+        <ul class="chip-list chip-list--large">
+          {{#each exampleAmounts as amount}}
+          <li class="chip chip--outline">{{ amount.text }}</li>
+          {{/each}}
+        </ul>
+        <p class="muted">{{t "donate.amounts_note"}}</p>
+        <figure class="two-col__media">
+          {{{img type="cat" preset="gallery" seed=24 altKey="alt.donate_cat"}}}
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="funds" aria-labelledby="funds-title">
+    <div class="container two-col">
+      <div>
+        <h2 class="section__title" id="funds-title">{{t "donate.funds_title"}}</h2>
+        <p>{{t "donate.funds_lead"}}</p>
+        <ul class="stat-grid stat-grid--compact">
+          {{#each fundUse as use}}
+          <li>{{> stat-block statValue="XX%" statLabelKey=use.labelKey}}</li>
+          {{/each}}
+        </ul>
+        <p class="section__note">{{t "donate.funds_note"}}</p>
+      </div>
+      <figure class="two-col__media">
+        {{{img type="chart" altKey="alt.chart"}}}
+      </figure>
+    </div>
+  </section>
+
+  {{> cta-banner variant="donate" bannerId="cta-donate-title" titleKey="donate.cta.title" textKey="donate.cta.text" primaryClass="btn--accent" primaryRoute="contact" primaryKey="cta.contact" secondaryRoute="about" secondaryKey="cta.about"}}
+
+</main>
+{{> footer}}

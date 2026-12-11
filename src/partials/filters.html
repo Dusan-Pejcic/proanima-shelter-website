@@ -1,0 +1,20 @@
+<form class="filters" aria-labelledby="filters-title" data-filters hidden>
+  <h2 class="filters__title" id="filters-title">{{t "filters.title"}}</h2>
+  <div class="filters__fields">
+    {{#each taxonomies as tax}}
+    <div class="filters__field">
+      <label class="filters__label" for="filter-{{ tax.id }}">{{ tax.label }}</label>
+      <select class="filters__select" id="filter-{{ tax.id }}" name="{{ tax.id }}" data-filter-key="{{ tax.id }}">
+        <option value="">{{t "filters.all"}}</option>
+        {{#each tax.terms as term}}
+        <option value="{{ term.value }}">{{ term.label }}</option>
+        {{/each}}
+      </select>
+    </div>
+    {{/each}}
+  </div>
+  <div class="filters__footer">
+    <p class="filters__count" role="status" aria-live="polite" data-filter-count{{{pluralAttrs "filters.count" "data-count"}}}>{{t "filters.count" count=animals.length}}</p>
+    <button class="btn btn--ghost btn--sm" type="reset" data-filter-reset>{{t "filters.reset"}}</button>
+  </div>
+</form>

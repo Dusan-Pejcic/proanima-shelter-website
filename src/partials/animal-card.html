@@ -1,0 +1,16 @@
+<article class="animal-card">
+  <div class="animal-card__media">
+    {{{img type=animal.species preset="card" seed=animal.imageSeed altKey="alt.animal_photo" name=animal.name species=animal.speciesLower}}}
+    <span class="badge badge--{{ animal.status }} animal-card__badge">{{ animal.statusLabel }}</span>
+  </div>
+  <div class="animal-card__body">
+    <h3 class="animal-card__title">
+      <a class="animal-card__link" href="{{url "animal" slug=animal.slug}}">{{ animal.name }}</a>
+    </h3>
+    <p class="animal-card__meta">{{ animal.speciesLabel }} · {{ animal.sexLabel }} · {{ animal.ageText }}</p>
+    <ul class="chip-list" aria-label="{{t "animal.facts_label"}}">
+      <li class="chip">{{ animal.ageLabel }}</li>
+      <li class="chip">{{ animal.sizeLabel }}</li>
+    </ul>
+  </div>
+</article>

@@ -1,0 +1,114 @@
+{{!-- WordPress: single-animal.php --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  <div class="page-header page-header--compact">
+    <div class="container page-header__inner">
+      {{> breadcrumb}}
+    </div>
+  </div>
+
+  <article class="animal section section--flush-top">
+    <div class="container animal__layout">
+
+      <section class="animal__gallery" aria-label="{{t "animal.gallery_label"}}">
+        <ul class="gallery">
+          {{#each animal.galleryItems as photo}}
+          <li class="gallery__item{{#if photo.first}} gallery__item--main{{/if}}">
+            <figure class="gallery__figure">
+              {{#if photo.first}}
+              {{{img type=animal.species preset="gallery" seed=photo.seed altKey="alt.animal_gallery" name=animal.name species=animal.speciesLower number=photo.number loading="eager" fetchpriority="high"}}}
+              {{else}}
+              {{{img type=animal.species preset="gallery" seed=photo.seed altKey="alt.animal_gallery" name=animal.name species=animal.speciesLower number=photo.number}}}
+              {{/if}}
+            </figure>
+          </li>
+          {{/each}}
+        </ul>
+      </section>
+
+      <div class="animal__info">
+        <header class="animal__header">
+          <p class="animal__status">
+            <span class="badge badge--{{ animal.status }}">{{ animal.statusLabel }}</span>
+            <span class="animal__ref">{{t "animal.reference"}}: {{ animal.ref }}</span>
+          </p>
+          <h1 class="animal__title">{{ animal.name }}</h1>
+          <p class="animal__tagline">{{ animal.tagline }}</p>
+        </header>
+
+        <section aria-labelledby="facts-title">
+          <h2 class="animal__subtitle" id="facts-title">{{t "animal.facts"}}</h2>
+          <dl class="facts">
+            <div class="facts__row"><dt>{{t "taxonomy.species.label"}}</dt><dd>{{ animal.speciesLabel }}</dd></div>
+            <div class="facts__row"><dt>{{t "taxonomy.sex.label"}}</dt><dd>{{ animal.sexLabel }}</dd></div>
+            <div class="facts__row"><dt>{{t "taxonomy.age.label"}}</dt><dd>{{ animal.ageLabel }} ({{ animal.ageText }})</dd></div>
+            <div class="facts__row"><dt>{{t "taxonomy.size.label"}}</dt><dd>{{ animal.sizeLabel }}</dd></div>
+            <div class="facts__row"><dt>{{t "animal.arrived"}}</dt><dd><time datetime="{{ animal.arrivalIso }}">{{ animal.arrival }}</time></dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="temperament-title">
+          <h2 class="animal__subtitle" id="temperament-title">{{t "animal.temperament"}}</h2>
+          <ul class="chip-list">
+            {{#each animal.temperament as trait}}
+            <li class="chip chip--accent">{{ trait.label }}</li>
+            {{/each}}
+          </ul>
+        </section>
+
+        <section aria-labelledby="health-title">
+          <h2 class="animal__subtitle" id="health-title">{{t "animal.health"}}</h2>
+          <ul class="check-list">
+            {{#each animal.health as item}}
+            <li>{{> icon name="check"}}<span>{{ item.label }}</span></li>
+            {{/each}}
+          </ul>
+        </section>
+
+        <aside class="adopt-box" aria-labelledby="adopt-box-title">
+          {{#if animal.isAvailable}}
+          <h2 class="adopt-box__title" id="adopt-box-title">{{t "animal.adopt_title" name=animal.name}}</h2>
+          <p class="adopt-box__text">{{t "animal.adopt_text"}}</p>
+          <div class="adopt-box__actions">
+            <a class="btn btn--primary" href="{{url "adopt"}}">{{> icon name="paw"}}<span>{{t "cta.how_to_adopt"}}</span></a>
+            <a class="btn btn--outline" href="{{url "contact"}}">{{t "cta.contact"}}</a>
+          </div>
+          {{else}}
+          <h2 class="adopt-box__title" id="adopt-box-title">{{t "animal.reserved_title" name=animal.name}}</h2>
+          <p class="adopt-box__text">{{t "animal.reserved_text"}}</p>
+          <div class="adopt-box__actions">
+            <a class="btn btn--primary" href="{{url "animals"}}">{{t "cta.see_others"}}</a>
+          </div>
+          {{/if}}
+          <p class="adopt-box__sponsor">
+            <a class="link-arrow" href="{{url "donate" hash="sponsor"}}">{{t "animal.sponsor_link"}} {{> icon name="arrow-right"}}</a>
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="container animal__story">
+      <section class="prose" aria-labelledby="story-title">
+        <h2 id="story-title">{{t "animal.story" name=animal.name}}</h2>
+        {{{lorem 3}}}
+      </section>
+    </div>
+  </article>
+
+  <section class="section section--tint" aria-labelledby="related-title">
+    <div class="container">
+      <header class="section__header">
+        <h2 class="section__title" id="related-title">{{t "animal.related"}}</h2>
+        <a class="link-arrow" href="{{url "animals"}}?species={{ animal.species }}">{{t "animal.related_all"}} {{> icon name="arrow-right"}}</a>
+      </header>
+      <ul class="card-grid card-grid--3">
+        {{#each related as animal}}
+        <li class="card-grid__item">{{> animal-card}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+</main>
+{{> footer}}

@@ -1,0 +1,21 @@
+{{!-- WordPress: home.php (posts index / blog archive) --}}
+{{> header}}
+<main id="main" class="site-main">
+
+  {{> page-header titleKey="news.title" leadKey="news.lead"}}
+
+  <section class="section section--flush-top" aria-label="{{t "news.list_label"}}">
+    <div class="container">
+      <ul class="card-grid card-grid--3">
+        {{#each pagePosts as post}}
+        <li class="card-grid__item">{{> news-card}}</li>
+        {{/each}}
+      </ul>
+      {{> pagination}}
+    </div>
+  </section>
+
+  {{> cta-banner variant="donate" bannerId="cta-donate-title" titleKey="news.cta.title" textKey="news.cta.text" primaryClass="btn--accent" primaryRoute="donate" primaryKey="cta.donate" secondaryRoute="volunteer" secondaryKey="cta.volunteer"}}
+
+</main>
+{{> footer}}

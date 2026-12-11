@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ htmlLang }}" class="no-js">
+{{> head}}
+<body class="{{ page.bodyClass }}">
+<a class="skip-link" href="#main">{{t "a11y.skip_to_content"}}</a>
+
+{{#if site.showPrototypeNotice}}
+<div class="proto-notice">
+  <p class="container proto-notice__text">{{t "prototype.notice"}}</p>
+</div>
+{{/if}}
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-logo" href="{{url "front-page"}}">
+      {{{logo placement="header"}}}
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>
+      <span class="nav-toggle__label">{{t "nav.menu"}}</span>
+      {{> icon name="menu" class="nav-toggle__icon nav-toggle__icon--open"}}
+      {{> icon name="close" class="nav-toggle__icon nav-toggle__icon--close"}}
+    </button>
+
+    <div class="site-header__panel" id="site-menu" data-nav-panel>
+      {{> navigation}}
+      <div class="site-header__actions">
+        {{> language-switcher}}
+        <a class="btn btn--accent site-header__cta" href="{{ nav.cta.href }}">
+          {{> icon name="heart"}}
+          <span>{{ nav.cta.label }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

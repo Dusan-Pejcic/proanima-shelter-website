@@ -1,0 +1,14 @@
+<section class="cta-banner cta-banner--{{ variant }}" aria-labelledby="{{ bannerId }}">
+  <div class="container cta-banner__inner">
+    <div class="cta-banner__text">
+      <h2 class="cta-banner__title" id="{{ bannerId }}">{{t titleKey}}</h2>
+      <p class="cta-banner__lead">{{t textKey}}</p>
+    </div>
+    <div class="cta-banner__actions">
+      <a class="btn {{ primaryClass }} btn--lg" href="{{url primaryRoute}}">{{t primaryKey}}</a>
+      {{#if secondaryRoute}}
+      <a class="btn btn--outline-light btn--lg" href="{{url secondaryRoute}}">{{t secondaryKey}}</a>
+      {{/if}}
+    </div>
+  </div>
+</section>
