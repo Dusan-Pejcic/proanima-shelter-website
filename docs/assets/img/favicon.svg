@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Local placeholder favicon (a paw). Not the placeholder logo. -->
+  <rect width="64" height="64" rx="14" fill="#1b5e60"/>
+  <g fill="#fbf7f0">
+    <path d="M32 31c-8 0-14.500 7.500-14.500 14.300 0 4.700 3.400 8.200 8.200 8.200 2.400 0 4.400-1 6.300-1s3.900 1 6.300 1c4.800 0 8.200-3.500 8.200-8.200C46.500 38.500 40 31 32 31z"/>
+    <circle cx="16" cy="27" r="5.200"/>
+    <circle cx="25" cy="15.500" r="5.200"/>
+    <circle cx="39" cy="15.500" r="5.200"/>
+    <circle cx="48" cy="27" r="5.200"/>
+  </g>
+</svg>

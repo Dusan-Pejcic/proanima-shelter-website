@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 213" width="640" height="213" role="img" aria-label="Logotip partnera 3:1">
+  <rect width="640" height="213" fill="#ece2d3"/>
+  <path d="M0 213 L640 0" stroke="#d9cbb5" stroke-width="2"/>
+  <path d="M0 0 L640 213" stroke="#d9cbb5" stroke-width="2"/>
+  <rect x="190.79999999999998" y="87.5" width="258.40000000000003" height="38" rx="9.5" fill="#fbf7f0"/>
+  <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="600" fill="#5a504a">Logotip partnera 3:1</text>
+</svg>
