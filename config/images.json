@@ -1,0 +1,107 @@
+{
+  "_comment": "SINGLE SOURCE OF TRUTH for every image URL, size preset and the logo. Used only by build/images.mjs. Swap providers/presets here when real photos arrive.",
+
+  "logo": {
+    "_comment": "Temporary placeholder logo. Keep name/variant/seed/style unchanged so the logo stays the same; only {size} varies per placement.",
+    "urlTemplate": "https://www.dummylogo.com/api/logo?name=Test+logo&size={size}&variant=0&seed=zc75ze&style=wordmark",
+    "fallback": "assets/img/logo-placeholder.svg",
+    "placements": {
+      "header": { "width": 48, "height": 48, "requestSize": 96 },
+      "footer": { "width": 64, "height": 64, "requestSize": 128 }
+    }
+  },
+
+  "providers": {
+    "cat": {
+      "_comment": "cataas.com supports a fixed image id plus exact width/height, so each cat is stable. {seed} picks an id from the pool below (number or string).",
+      "urlTemplate": "https://cataas.com/cat/{id}?width={w}&height={h}",
+      "exactSize": true,
+      "ids": [
+        "0270ee2e-f2fd-4522-8fef-2d5ee231d187",
+        "04eEQhDfAL8l5nt3",
+        "04JKpXOI73d0M2np",
+        "05Xd4JtN14983pns",
+        "09wFxpacQzvf9jfM",
+        "0F0IKAPOdWiE755P",
+        "0fd150c4-35fe-4aca-923c-125faaaa54b7",
+        "0KyGrZQIaG4SZnb7",
+        "0mstmOIucwiN80jb",
+        "0Q2ZmTHQ0vC6NsHa",
+        "0ztFbDrgDV2K7yJ1",
+        "11yW0nVicWb0fZzo",
+        "14122bfb-a54d-40a4-89dc-fa1c4fab18cf",
+        "162cb76a-e0b0-4041-8eba-39f9a0b4d44e",
+        "1810dd77-bc24-4926-9938-c91e9b88be21",
+        "1816888c-4c52-4a94-95a9-a71ca38062f9",
+        "1AKMzDtX4nlk6w5I",
+        "1bJraW0IwSPm3MVd",
+        "1CF7xZmlX0t8QpgP",
+        "1ddeGQUlgfQggW6N",
+        "1DrcyohjhwcNaRIz",
+        "1eGEsddyKNwtBJFP",
+        "1ihNtm9HkcOub9Li",
+        "1JL8iX7TLdw09mvW",
+        "1joZxxUEJlZaZ7pl",
+        "1KeQpy7eHqi0SFmc",
+        "1lRTakFWluHo5xmu",
+        "1N2AH31jiY6N9TYc",
+        "1ntkA1kLWffNS2xN",
+        "1q5PkOQRtKNqESGF",
+        "1si02A2ZNdeNH3yo",
+        "1wpap8yckt96vOoU"
+      ]
+    },
+    "dog": {
+      "_comment": "place-puppy.com has NO working seed/id parameter and ignores the requested size (verified Dec 2026): it returns a random dog of arbitrary dimensions on every request. The ref= param is only a cache-buster so two <img> with different seeds are not de-duplicated. CSS aspect-ratio + object-fit: cover keeps the layout intact.",
+      "urlTemplate": "https://place-puppy.com/puppy/y:{h}/x:{w}?ref={seed}",
+      "exactSize": false
+    }
+  },
+
+  "presets": {
+    "_comment": "Aspect ratios are deliberately few: 4:3 (cards, news, gallery), 16:9 (hero/banners), 1:1 (thumbs, team). widths = srcset candidates; first one gives the width/height attributes.",
+    "card": {
+      "ratio": [4, 3],
+      "widths": [480, 960],
+      "sizes": "(min-width: 64em) 22rem, (min-width: 40em) 45vw, 92vw"
+    },
+    "hero": {
+      "ratio": [16, 9],
+      "widths": [800, 1600],
+      "sizes": "(min-width: 64em) 36rem, 92vw"
+    },
+    "banner": {
+      "ratio": [16, 9],
+      "widths": [800, 1600],
+      "sizes": "(min-width: 64em) 60rem, 92vw"
+    },
+    "gallery": {
+      "ratio": [4, 3],
+      "widths": [800, 1600],
+      "sizes": "(min-width: 64em) 38rem, 92vw"
+    },
+    "thumb": {
+      "ratio": [1, 1],
+      "widths": [160, 320],
+      "sizes": "(min-width: 40em) 8rem, 22vw"
+    }
+  },
+
+  "local": {
+    "_comment": "Non-animal placeholders are generated locally as SVG with a visible label (build/images.mjs). width/height = intrinsic size of the slot.",
+    "team": { "ratio": [1, 1], "width": 320, "height": 320 },
+    "map": { "ratio": [16, 9], "width": 960, "height": 540 },
+    "partner": { "ratio": [3, 1], "width": 240, "height": 80 },
+    "chart": { "ratio": [16, 9], "width": 640, "height": 360 },
+    "illustration": { "ratio": [4, 3], "width": 640, "height": 480 }
+  },
+
+  "fallbacks": {
+    "_comment": "Local SVG shown by js/image-fallback.js if an external image fails. Same ratio as the preset. Labels come from i18n (placeholder.*).",
+    "card": "4x3",
+    "gallery": "4x3",
+    "hero": "16x9",
+    "banner": "16x9",
+    "thumb": "1x1"
+  }
+}

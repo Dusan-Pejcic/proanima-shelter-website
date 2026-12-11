@@ -1,0 +1,9 @@
+{
+  "_comment": "Filterable animal attributes (taxonomy-like). id = data-* attribute / URL query parameter on the list page. 'field' = property name in content/animals.json. In WordPress these become taxonomies animal_species, animal_age_group, animal_size, animal_sex. Labels come from i18n keys taxonomy.<id>.label and taxonomy.<id>.<term>.",
+  "taxonomies": [
+    { "id": "species", "field": "species", "terms": ["dog", "cat"] },
+    { "id": "age", "field": "ageGroup", "terms": ["baby", "young", "adult", "senior"] },
+    { "id": "size", "field": "size", "terms": ["small", "medium", "large"] },
+    { "id": "sex", "field": "sex", "terms": ["female", "male"] }
+  ]
+}

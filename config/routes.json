@@ -1,0 +1,14 @@
+{
+  "_comment": "Route id -> translated slug per language. Missing language falls back to language.fallback / default language. Maps to WordPress rewrite slugs (Polylang translates CPT slugs). Entity routes ('animal', 'post') take their last segment from the content item's localized slug.",
+  "front-page": { "slug": { "sr": "", "en": "" } },
+  "animals": { "slug": { "sr": "zivotinje", "en": "animals" } },
+  "animal": { "parent": "animals", "entity": true },
+  "news": { "slug": { "sr": "vesti", "en": "news" }, "paged": { "sr": "strana", "en": "page" } },
+  "post": { "parent": "news", "entity": true },
+  "adopt": { "slug": { "sr": "kako-udomiti", "en": "how-to-adopt" } },
+  "donate": { "slug": { "sr": "podrzite-nas", "en": "donate" } },
+  "volunteer": { "slug": { "sr": "volontiranje", "en": "volunteer" } },
+  "about": { "slug": { "sr": "o-nama", "en": "about" } },
+  "contact": { "slug": { "sr": "kontakt", "en": "contact" } },
+  "404": { "slug": { "sr": "404.html", "en": "404.html" }, "file": true }
+}

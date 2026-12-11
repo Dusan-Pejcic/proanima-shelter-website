@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node (no dependencies are used, but just in case)
+node_modules/
+npm-debug.log*
+
+# Local scratch files and reports
+*.log
+.tmp/
+lighthouse-*.json
+lighthouse-*.html
+
+# NOTE: /docs is intentionally COMMITTED: GitHub Pages serves it from main:/docs

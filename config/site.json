@@ -1,0 +1,50 @@
+{
+  "_comment": "Site-wide settings. SITE_URL env var overrides siteUrl at build time. The URL path part of siteUrl becomes the base path used for the root 404.html.",
+  "siteUrl": "https://dusan-pejcic.github.io/proanima-shelter-website",
+  "defaultLanguage": "sr",
+  "outputDir": "docs",
+  "showPrototypeNotice": true,
+  "languages": [
+    {
+      "code": "sr",
+      "htmlLang": "sr-Latn",
+      "hreflang": "sr-Latn",
+      "locale": "sr-Latn-RS",
+      "ogLocale": "sr_RS",
+      "label": "Srpski",
+      "shortLabel": "SR"
+    },
+    {
+      "code": "en",
+      "htmlLang": "en",
+      "hreflang": "en",
+      "locale": "en-GB",
+      "ogLocale": "en_GB",
+      "label": "English",
+      "shortLabel": "EN"
+    }
+  ],
+  "organization": {
+    "_comment": "ALL VALUES ARE PLACEHOLDERS. Replace with real data before launch.",
+    "name": "Proanima Beograd",
+    "email": "info@example.org",
+    "phone": "+381 00 000 0000",
+    "phoneHref": "+381000000000",
+    "addressLines": ["Street Name 00", "11000 Beograd", "Srbija"],
+    "bank": {
+      "accountName": "Proanima Beograd (placeholder)",
+      "accountNumber": "000-0000000000000-00",
+      "iban": "RS00 0000 0000 0000 0000 00",
+      "swift": "XXXXRSBG",
+      "reference": "DONATION-XX"
+    },
+    "hours": [
+      { "days": ["mon", "tue", "wed", "thu", "fri"], "time": "00:00 – 00:00" },
+      { "days": ["sat"], "time": "00:00 – 00:00" },
+      { "days": ["sun"], "time": "closed" }
+    ]
+  },
+  "newsPerPage": 3,
+  "currency": "RSD",
+  "exampleDonationAmounts": [1000, 3000, 5000]
+}

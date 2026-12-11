@@ -1,0 +1,25 @@
+{
+  "_comment": "Menus (map to WordPress registered menu locations: primary, footer-explore, footer-help). 'route' is a route id from routes.json; 'hash' optional anchor; 'match' lists route ids that mark the item as current.",
+  "primary": [
+    { "route": "animals", "labelKey": "nav.animals", "match": ["animals", "animal"] },
+    { "route": "adopt", "labelKey": "nav.how_to_adopt", "match": ["adopt"] },
+    { "route": "volunteer", "labelKey": "nav.volunteer", "match": ["volunteer"] },
+    { "route": "news", "labelKey": "nav.news", "match": ["news", "post"] },
+    { "route": "about", "labelKey": "nav.about", "match": ["about"] },
+    { "route": "contact", "labelKey": "nav.contact", "match": ["contact"] }
+  ],
+  "cta": { "route": "donate", "labelKey": "nav.donate", "match": ["donate"] },
+  "footerExplore": [
+    { "route": "animals", "labelKey": "nav.animals" },
+    { "route": "adopt", "labelKey": "nav.how_to_adopt" },
+    { "route": "news", "labelKey": "nav.news" },
+    { "route": "about", "labelKey": "nav.about" },
+    { "route": "contact", "labelKey": "nav.contact" }
+  ],
+  "footerHelp": [
+    { "route": "donate", "labelKey": "nav.donate" },
+    { "route": "donate", "hash": "sponsor", "labelKey": "nav.sponsor" },
+    { "route": "volunteer", "labelKey": "nav.volunteer" },
+    { "route": "adopt", "labelKey": "nav.how_to_adopt" }
+  ]
+}

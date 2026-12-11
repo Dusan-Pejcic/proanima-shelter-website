@@ -1,0 +1,15 @@
+{
+  "name": "proanima-shelter-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static, multilingual-ready prototype for an animal shelter website (placeholder content). No dependencies.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build/index.mjs",
+    "serve": "node build/serve.mjs",
+    "check": "node build/check.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "test": "node build/index.mjs && node build/check.mjs"
+  }
+}
